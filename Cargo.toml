@@ -1,0 +1,20 @@
+[package]
+name = "hf-no-squeeze"
+version = "0.1.0"
+edition = "2021"
+description = "HighFleet (Steam 1.163): blocks editor engine/module overlap exploits and detaches mounted containers on DEL."
+license = "MIT"
+repository = "https://github.com/Duumvir-hf/hf-no-squeeze"
+readme = "README.md"
+
+[lib]
+name = "hf_no_squeeze"
+crate-type = ["cdylib"]
+
+[dependencies]
+highfleet-mod-api = { git = "https://github.com/logdot/Highfleet-Modloader.git", tag = "v4.0.0" }
+log = "0.4.28"
+patchy = { package = "patchy-rs", git = "https://github.com/logdot/patchy-rs.git", tag = "v0.1.0" }
+windows-sys = { version = "0.61", features = [
+    "Win32_System_Memory",
+] }
