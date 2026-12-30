@@ -7,6 +7,13 @@ Blocks the "squeezed engine" editor exploits in HighFleet Steam 1.163.
 Put `hf_no_squeeze.dll` in `Modloader/mods`.
 The release archive contains it.
 
+## What it does (human-written)
+
+- gimbal engines now have a 2x2 box around them, that checks for other medium modules. squeezing two 2x2 modules (generator and gimbal-engine) into a 2x3 space via triangles is now impossible.
+- guns are probably affected by this, but nothing actually changes, since guns weren't victims of squeezing in the first place.
+- i think slots bigger than that are screwed, but who cares? vanilla doesn't have squeezing problems with large hulls lmao.
+- did you know that if you mount a module on 2 separate blocks, then shift+LMB -> DEL one of them, the module is still considered attached? no? good. well regardless, that's fixed.
+
 ## What it does (LLM-written)
 
 - Makes gimballed engines collide with internal modules (fuel, ammo, generator, quarters) during editor placement checks.
@@ -16,13 +23,6 @@ The release archive contains it.
 - Makes DEL-key deletion of selected parts follow regular LMB de-mounting: joint-mounted occupants are detached and fuel/ammo containers occupying the deleted part's slots drop loose into the world instead of staying attached with a dangling slot.
 - Leaves `Body_IsMountedOrPaired` untouched, so multi-joint layouts with several joint slots on one hull block keep working.
 - Battle physics, meshes and collision layers are unchanged.
-
-## What it does (human-written)
-
-- gimbal engines now have a 2x2 box around them, that checks for other medium modules. squeezing two 2x2 modules (generator and gimbal-engine) into a 2x3 space via triangles is now impossible.
-- guns are probably affected by this, but nothing actually changes, since guns weren't victims of squeezing in the first place.
-- i think slots bigger than that are screwed, but who cares? vanilla doesn't have squeezing problems with large hulls lmao.
-- did you know that if you mount a module on 2 separate blocks, then shift+LMB -> DEL one of them, the module is still considered attached? no? good. well regardless, that's fixed.
 
 ## Limitations
 
